@@ -1,0 +1,30 @@
+{% extends 'base.twig' %}
+
+{% block contenido %}
+    <form method="get" action="index.php">
+        <input type="hidden" name="accion" value="filtrar">
+        <select name="dificultad">
+            <option value="baja" {{ dificultad == 'baja' ? 'selected' : '' }}>Baja</option>
+            <option value="media" {{ dificultad == 'media' ? 'selected' : '' }}>Media</option>
+            <option value="alta" {{ dificultad == 'alta' ? 'selected' : '' }}>Alta</option>
+        </select>
+        <button type="submit">Filtrar</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>Nombre</th><th>Localidad</th><th>Distancia (km)</th><th>Desnivel (m)</th><th>Dificultad</th>
+        </tr>
+        {% for ruta in rutas %}
+            <tr>
+                <td><a href="index.php?accion=ver&id={{ ruta.identificador }}">{{ ruta.nombre }}</a></td>
+                <td>{{ ruta.localidad }}</td>
+                <td>{{ ruta.distancia }}</td>
+                <td>{{ ruta.desnivel }}</td>
+                <td>{{ ruta.dificultad }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">No hay rutas.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.twig' %}
+
+{% block contenido %}
+    {% if ruta %}
+        <h2>{{ ruta.nombre }}</h2>
+        <p>Localidad: {{ ruta.localidad }}</p>
+        <p>Distancia: {{ ruta.distancia }} km</p>
+        <p>Desnivel: {{ ruta.desnivel }} m</p>
+        <p>Dificultad: {{ ruta.dificultad }}</p>
+    {% else %}
+        <p>Ruta no encontrada.</p>
+    {% endif %}
+    <a href="index.php">Volver al listado</a>
+{% endblock %}

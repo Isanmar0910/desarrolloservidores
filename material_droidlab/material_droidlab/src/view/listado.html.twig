@@ -1,0 +1,23 @@
+{% extends "base.twig" %}
+
+{% block contenido %}
+    <table>
+        <thead>
+            <th>Codigo</th>
+            <th>Nombre</th>
+            <th>Modelo</th>
+            <th>Fabricante</th>
+            <th>Estado</th>
+        </thead>
+        <tbody>
+            {% for robot in robots %}
+                <tr>
+                    <td>{{ robot.codigo }}</td>
+                    <td>{{ robot.nombre }}</td>
+                    <td>{{ robot.modelo.nombre }}</td>
+                    <td>{{ robot.modelo.fabricante }}</td>
+                    <td>{{ robot.estado.descripcion }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>

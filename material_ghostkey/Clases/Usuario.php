@@ -31,5 +31,11 @@ class Usuario
         }
 
         return null;
-    } 
+    }
+    
+    public function getNombre(): string
+{
+    return $this->nombre;
+}
+
 }

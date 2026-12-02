@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DroidLab</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.php">DroidLab</a>
+            <a class="nav-link text-white" href="index.php">Robots</a>
+            <a class="nav-link text-white" href="index.php?accion=formularioRegistro">+ Nuevo robot</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% block contenido %}{% endblock %}
+    </div>
+</body>
+</html>
